@@ -36,7 +36,9 @@ and what you'd commit (money, time, and how hard it is to undo).
 If three or more are missing, it asks you up to three short questions first. If only the commitment is missing
 and it matters for choosing the level, it asks about that alone. "Unknown" is an accepted answer.
 
-After you run the tests a verdict recommends, bring the results back:
+Each session ends with a `tests.md`: the three tests with finish dates and continue/stop numbers, plus a ready-to-use
+draft for the first one, such as the message to send or the questions to ask. Fill in the Result lines and run
+`/verdict-council:council revisit <session folder>`, or type the results in:
 
 ```
 /verdict-council:council revisit council/2026-10-09-quickcart Talked to 12 vendors: 9 agreed to a 2-week trial; 40 orders in week one.
@@ -109,7 +111,7 @@ session's model instead, and the council tells you. To choose the level yourself
 - **Web:** the Believer, Skeptic and Investor use web search and open web pages to find and check facts.
   The Judge opens only the pages the members cited. Your brief's topic is sent to the web search tool as search queries.
 - **Files:** each session is saved in your project under `council/<date>-<topic>/`. A session holds
-  `brief.md`, `run.md` (level, models and web status), six argument files and `verdict.md`. The members write only to that folder.
+  `brief.md`, `run.md` (level, models and web status), six argument files, `verdict.md` and `tests.md`. The members write only to that folder.
   Every run gets its own new folder.
 - **Privacy:** `brief.md` keeps your own words, including any figures such as savings or prices, and the other files
   quote them. In a shared or public repo, add `council/` to `.gitignore` unless you want them published.

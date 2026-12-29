@@ -23,7 +23,8 @@ or into `~/.claude/` to use it in every project. The command is then `/council`.
 or put a longer brief in a file and run `/council briefs/quickcart.md`.
 Add `--quick` or `--deep` first to choose the council level yourself (see below).
 
-After you run the tests a verdict recommends, bring the results back:
+Each session ends with a `tests.md`: the three tests with finish dates and continue/stop numbers, plus a ready-to-use
+draft for the first one. Fill in the Result lines and run `/council revisit <session folder>`, or type the results in:
 ```
 /council revisit council/2026-10-09-tracegate-mvp Scanned 5 teams' PRs: 2 had broken-but-merged agent PRs; 1 team agreed to a paid pilot.
 ```
@@ -42,7 +43,7 @@ so it switches to **chat mode**: one model plays every seat in turn and the verd
    - **TEST FIRST** means nothing known kills the idea but the deciding facts are missing; run the tests before committing more.
    - **NO-GO** means a known blocker, such as numbers that don't work at sourced rates.
 
-Everything is saved to `council/<date>-<slug>/` (brief, run settings, six arguments, verdict), so you can review or rerun later.
+Everything is saved to `council/<date>-<slug>/` (brief, run settings, six arguments, verdict, test plan), so you can review or rerun later.
 Each run gets its own new folder. Sessions keep your own words and figures, so in a shared or public repo,
 add `council/` to `.gitignore` unless you want them published.
 
@@ -72,6 +73,10 @@ session's model instead, and the council tells you. To choose the level yourself
 - Believer, Skeptic and Investor use web search to check facts; results depend on what's publicly findable.
 - Each run makes seven subagent calls, so it uses noticeably more of your usage than a normal message.
   `--quick` uses less; `--deep` uses the most.
+
+## Benchmark
+[`benchmark/`](benchmark/) runs the council on five disguised real decisions with known outcomes, next to a single
+plain prompt. See its README for the method, results and limits.
 
 ## License
 MIT. See [LICENSE](LICENSE).

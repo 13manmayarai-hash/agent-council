@@ -1,0 +1,46 @@
+{
+  "1-post-queue": {
+    "outcome": "success",
+    "company": "Buffer",
+    "result": "Grew into a lasting, profitable subscription business.",
+    "sources": [
+      "https://buffer.com/resources/idea-to-paying-customers-in-7-weeks-how-we-did-it",
+      "https://thehustle.co/from-revenue-on-day-4-to-3-5-million-a-year-how-buffer-started"
+    ]
+  },
+  "2-folder-sync": {
+    "outcome": "success",
+    "company": "Dropbox",
+    "result": "Reached hundreds of millions of users and a public listing.",
+    "sources": [
+      "https://techcrunch.com/2011/10/19/dropbox-minimal-viable-product"
+    ]
+  },
+  "3-photo-store": {
+    "outcome": "success",
+    "company": "Zappos",
+    "result": "Became a leading online shoe store and was bought by Amazon in 2009.",
+    "sources": [
+      "https://fortune.com/2012/09/05/nick-swinmurn-zappos-silent-founder",
+      "https://en.wikipedia.org/wiki/Zappos"
+    ]
+  },
+  "4-daily-pass": {
+    "outcome": "failure",
+    "company": "MoviePass",
+    "result": "Heavy losses; the parent company filed for Chapter 7 in January 2020.",
+    "sources": [
+      "https://www.engadget.com/2018-08-07-moviepass-rip.html",
+      "https://fortune.com/2020/01/29/moviepass-parent-company-liquidation-bankruptcy/"
+    ]
+  },
+  "5-kitchen-press": {
+    "outcome": "failure",
+    "company": "Juicero",
+    "result": "Shut down in September 2017.",
+    "sources": [
+      "https://techcrunch.com/2017/09/01/rip-juicero-the-400-venture-backed-juice-machine/",
+      "https://consumerist.com/2017/09/08/the-juicero-was-a-terrible-idea-that-became-a-money-losing-business"
+    ]
+  }
+}

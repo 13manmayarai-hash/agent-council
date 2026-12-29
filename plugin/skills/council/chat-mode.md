@@ -17,11 +17,11 @@ source of truth for Claude Code and Cowork. Keep the two in step when either cha
 - **Shorter answers.** Keep each Round 1 under about 250 words and each rebuttal under about 120.
   The verdict keeps its full format.
 - **Files only if you can make them.** If you can create files, save the session as the full council
-  does (`brief.md`, `run.md`, six round files, `verdict.md`) and offer them to the user. Otherwise put
+  does (`brief.md`, `run.md`, six round files, `verdict.md`, `tests.md`) and offer them to the user. Otherwise put
   everything in your reply.
 
 ## Steps
-These replace steps 0 to 7 of the skill. Use a skill step only where one is named here.
+These replace steps 0 to 8 of the skill. Use a skill step only where one is named here.
 
 1. **Brief:** prepare it exactly as step 0 of the skill says, including the seven-field check, the
    revisit check and the questions for missing fields. Skip its question about commitment alone, which only
@@ -34,7 +34,9 @@ These replace steps 0 to 7 of the skill. Use a skill step only where one is name
 4. **Round 2:** write one rebuttal per member, each reading only the other two members' Round 1.
 5. **Verdict:** switch to the Judge card. Rule only on what Rounds 1 and 2 contain, and spot-check sources
    as the card says.
-6. **Report back:** show the verdict in full. Above the rounds, give one line: "Ran in chat mode: one
+6. **Test plan:** prepare it as step 7 of the skill says. If you can't create files, put it at the end of your
+   reply and tell the user to paste it back with the results filled in.
+7. **Report back:** show the verdict in full. Above the rounds, give one line: "Ran in chat mode: one
    model played all four seats, so Round 1 wasn't independent. For four separate agents, use Claude Code
    or Cowork." Don't name a level or suggest rerunning with `--quick` or `--deep`. If you saved files, say
    where. Don't add your own opinion of the idea unless the user asks.
