@@ -27,7 +27,7 @@ Add `--deep` first for the four-agent debate (see below).
 Each session ends with a `tests.md`: the three tests with finish dates and continue/stop numbers, plus a ready-to-use
 draft for the first one. Fill in the Result lines and run `/council revisit <session folder>`, or type the results in:
 ```
-/council revisit council/2026-10-09-tracegate-mvp Scanned 5 teams' PRs: 2 had broken-but-merged agent PRs; 1 team agreed to a paid pilot.
+/council revisit council/2026-10-09-quickcart Talked to 12 vendors: 9 agreed to a 2-week trial; 40 orders in week one.
 ```
 This makes a fresh ruling on the original brief plus your new results, saves it in a new folder, and says what changed.
 
