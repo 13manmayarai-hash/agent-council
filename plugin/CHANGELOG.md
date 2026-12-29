@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.0 (2026-12-29)
+- **One pass is now the default.** A new Advisor agent decides alone on Opus, with the same brief check, web check, verdict
+  types, test plan and revisits. In the benchmark, it got all 12 verdicts right, as the four-agent council did, at about
+  a third of the council's cost.
+- **`--deep` runs the four-agent council,** with every member on Opus.
+- **Quick and Standard are gone.** `--quick` and `--standard` still work, but run the default pass and say so.
+- Chat mode follows the same two modes.
+
+## 1.4.0 (2026-12-29)
+- **Test plan:** each session now ends with a `tests.md`: every test with a finish date, its continue and stop numbers,
+  a blank Result line, and a ready-to-use draft for the first test.
+- **Easier revisits:** `revisit <folder>` reads results filled in there, so you don't have to retype them.
+- **Safer session folders:** where shell commands are available, the folder is claimed in one step, so two sessions
+  started together can't share it.
+- **Benchmark** (in the repository, not the plugin): 12 invented decisions with provable answers, run against a
+  single plain prompt. Both got all 12 right, so it doesn't show the council giving better verdicts; see
+  `benchmark/README.md`.
+
 ## 1.3.1 (2026-12-29)
 - **No overwritten sessions:** every run gets a new folder. If the name is taken, `-2`, `-3` and so on is added.
 - **Model fallback is reported:** if a member, including the Judge, can't run on its set model, the final report says so.
