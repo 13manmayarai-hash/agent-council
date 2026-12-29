@@ -22,7 +22,8 @@ source of truth for Claude Code and Cowork. Keep the two in step when either cha
 These replace steps 0 to 9 of the skill. Use a skill step only where one is named here.
 
 1. **Brief:** prepare it exactly as step 0 of the skill says, including the seven-field check, the
-   revisit check and the questions for missing fields. Handle the flag as step 0 says. If you can't create files, skip the session folder and the line about where it is saved.
+   revisit check and the questions for missing fields. Handle the flag as step 0 says, and if it was
+   `--quick` or `--standard`, say in your report that those levels are gone. If you can't create files, skip the session folder and the line about where it is saved.
 2. **Web check:** run step 2 of the skill if you have web search and page opening. Record what works, in
    `run.md` if you can create files. There, write "Mode: <Single pass / Deep> (chat mode)" and "Model: this chat's model".
    If you have neither, say so in one line, and tag every outside claim [Assumption].

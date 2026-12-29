@@ -21,8 +21,7 @@ folder and follow its steps instead of steps 0 to 9 below. It says which parts o
 
 ## 0. Prepare the brief
 - **Flag:** if the argument starts with `--deep`, remove it and remember it for step 1. If it starts with `--quick` or
-  `--standard`, remove that and tell the user in one line that those levels are gone and the default single pass
-  is used instead. Everything after the flag is the brief (or a revisit) as usual.
+  `--standard`, remove that and use the default single pass; step 9 tells the user. Everything after the flag is the brief (or a revisit) as usual.
 - **Revisit:** if the argument starts with `revisit`, the next word should be an earlier session folder
   (for example `council/2026-10-09-tracegate-mvp`) and the rest is the user's new results.
   - First check that the folder holds a `brief.md` and a `verdict.md`. If it doesn't, and the word looks like
@@ -166,6 +165,7 @@ Verdict: <verdict>, <date>. Fill in the Result lines, then run: <command> revisi
   If the verdict has an evidence warning, quote it too.
 - Say which mode ran. After a single pass, add one line: `--deep` reruns it as a four-agent debate, which shows each side's
   arguments but takes longer, costs more, and hasn't been shown to give better verdicts.
+- If the user typed `--quick` or `--standard`, say in one line that those levels are gone and the default single pass ran.
 - If `run.md` lists a fallback, say plainly which agent may not have run on Opus.
 - Give the path to the session folder. Point to `tests.md`, say what is ready to use for test 1, and give the
   exact revisit command for when the results are in.

@@ -58,12 +58,14 @@ add `council/` to `.gitignore` unless you want them published.
 |---|---|---|
 | Who decides | One Advisor agent | Believer, Skeptic, Investor and Judge |
 | Agent calls | 1 | 7 |
+| Typical cost and time in our tests | About $0.36, 1 minute | About $1.10, 2 to 3 minutes |
 | You get | Verdict and test plan | The same, plus each side's arguments and rebuttals |
 
 All agents are set to run on Opus. If Opus isn't available in your session, they run on your session's model and the report says so.
 
-**Why one pass is the default:** in our benchmark of 12 invented decisions, a single Opus prompt and the four-agent council
-both got every verdict right, and the council cost about 13 times as much. Use `--deep` when you want to read the arguments from
+**Why one pass is the default:** in our benchmark of 12 invented decisions, the default pass and the four-agent council both got every
+verdict right, and the council cost about three times as much. So did a plain Opus prompt, for about $0.04; what the plugin
+adds is the brief check, web check, saved session, test plan and revisits. Use `--deep` when you want to read the arguments from
 each side, not because it is more accurate. The benchmark didn't test web research.
 [Benchmark details](benchmark/README.md).
 

@@ -77,7 +77,7 @@ Write to no other path. Also return the complete verdict as your final message. 
 1. <measurable condition>
 
 ## Three cheapest next tests (≤ 2 weeks each)
-| Test | How | Result that means continue | Result that means stop |
+| Test | How (start with how many days it takes) | Result that means continue | Result that means stop |
 |---|---|---|---|
 
 ## What would flip this verdict
