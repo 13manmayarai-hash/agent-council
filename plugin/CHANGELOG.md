@@ -2,7 +2,8 @@
 
 ## 2.0.0 (2026-12-29)
 - **One pass is now the default.** A new Advisor agent decides alone on Opus, with the same brief check, web check, verdict
-  types, test plan and revisits. In the benchmark, four agents gave no better verdicts than one prompt, at about 13 times the cost.
+  types, test plan and revisits. In the benchmark, it got all 12 verdicts right, as the four-agent council did, at about
+  a third of the council's cost.
 - **`--deep` runs the four-agent council,** with every member on Opus.
 - **Quick and Standard are gone.** `--quick` and `--standard` still work, but run the default pass and say so.
 - Chat mode follows the same two modes.

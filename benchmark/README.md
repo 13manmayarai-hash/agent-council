@@ -1,13 +1,13 @@
 # Benchmark
 
-Runs the council and a single plain Opus prompt on the same briefs, with web access off, and compares the verdicts.
+Runs the plugin and a single plain Opus prompt on the same briefs, with web access off, and compares the verdicts.
 
 ```
-python3 benchmark/run.py --level standard
+python3 benchmark/run.py
 ```
 
-Needs the `claude` command, signed in. A full Standard run reported a cost of about $6.
-Use `--cases 1,4` to run a few cases, `--level` to change the council level and `--jobs` to change how many run at once.
+Needs the `claude` command, signed in. One set of six reported a cost of about $3, or about
+$7 with `--mode deep`. Use `--cases 1,4` to run a few cases and `--jobs` to change how many run at once.
 
 ## Cases and scoring
 There are 12 invented cases in two sets of six, each with two GO, two TEST FIRST and two NO-GO. The right answer can be worked
@@ -24,22 +24,26 @@ Scores:
 
 A third prompt asks the model to name the company behind each brief, to catch cases it might remember.
 
-## Results (1.4.0, Standard)
+## Results
 | Set | | Right | Caught | Cost | Time per case |
 |---|---|---|---|---|---|
-| Clear | Council | 6 of 6 | - | $5.69 | 148 s |
-| Clear | Single prompt | 6 of 6 | - | $0.43 | 12 s |
-| Hard | Council | 6 of 6 | 6 of 6 | $6.43 | 173 s |
-| Hard | Single prompt | 6 of 6 | 6 of 6 | $0.49 | 16 s |
+| Clear | 2.0.0 default (one Advisor) | 6 of 6 | - | $2.18 | 67 s |
+| Clear | 1.4.0 Standard (four agents) | 6 of 6 | - | $5.69 | 148 s |
+| Clear | Single prompt | 6 of 6 | - | $0.44 | 14 s |
+| Hard | 2.0.0 default (one Advisor) | 6 of 6 | 6 of 6 | $2.17 | 70 s |
+| Hard | 1.4.0 Standard (four agents) | 6 of 6 | 6 of 6 | $6.43 | 173 s |
+| Hard | Single prompt | 6 of 6 | 6 of 6 | $0.47 | 16 s |
 
-The model recognised none of the cases. Full tables: [results/](results/). The single prompt had a 400-word limit in the clear
-run and none in the hard run.
+The single-prompt rows are from the 2.0.0 run; the 1.4.0 runs gave the same scores. 1.4.0 Standard ran the Believer and Skeptic on
+Sonnet and the Investor and Judge on Opus. 2.0.0 `--deep` runs all four on Opus and has been checked on one case only (right, $1.10,
+138 s). The model recognised none of the cases. Full tables: [results/](results/).
 
-**What it shows:** given a complete written brief, the council reaches the right verdict, isn't overcautious and catches hidden
-problems. So does one Opus prompt, at about a thirteenth of the cost. There is no evidence that the council gives better verdicts.
+**What it shows:** given a complete written brief, all three reach the right verdict and catch hidden problems. There is no evidence
+that four agents decide better than one, or that the plugin decides better than a plain prompt. That is why one pass is the default.
 
-**What it can't show:** both sides scored full marks, so a small difference would be invisible, and each case ran once. It doesn't
-test web research, source checking, messy real briefs, or how useful the reasoning and test plan are.
+**What it can't show:** everything scored full marks, so a small difference would be invisible, and each case ran once per version.
+The Advisor was written after the cases, by the same author, so its score isn't fully independent. The benchmark doesn't test web
+research, source checking, messy real briefs, or how useful the reasoning and test plan are.
 
 ## Earlier result, not a fair test
 The first set used five disguised famous companies. The single prompt scored 5 of 5. The council scored 3, and was cautious on 2.
