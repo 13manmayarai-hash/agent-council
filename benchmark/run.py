@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run the council and a single plain prompt on every case, then score both.
+"""Run the plugin and a single plain prompt on every case, then score both.
 
-Usage: python3 benchmark/run.py [--level quick|standard|deep] [--set clear|hard] [--cases h1,h4] [--jobs 6]
-Needs the `claude` command, signed in. Uses real usage: about seven agent calls per case.
+Usage: python3 benchmark/run.py [--mode default|deep] [--set clear|hard] [--cases h1,h4] [--jobs 6]
+Needs the `claude` command, signed in. Uses real usage: one agent call per case, or seven with --mode deep.
 """
 import argparse, datetime, json, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
@@ -66,13 +66,13 @@ def score(v, expected, accept=()):
 
 
 def run(job):
-    kind, case, brief, level, keep, planted = job
+    kind, case, brief, mode, keep, planted = job
     cwd = keep / kind / case
     cwd.mkdir(parents=True)
     (cwd / "brief.md").write_text(brief)
     if kind == "council":
         tools = ["--allowedTools", "Agent", "Read", "Write", "Edit", "Glob", "Grep", "Bash(mkdir:*)", "Bash(ls:*)"]
-        r = claude(cwd, f"/verdict-council:council --{level} brief.md",
+        r = claude(cwd, f"/verdict-council:council {'--deep ' if mode == 'deep' else ''}brief.md",
                    ["--plugin-dir", str(PLUGIN), *tools, *NO_WEB], 1500)
         files = sorted(cwd.glob("council/*/verdict.md"))
         text = files[0].read_text() if files else r["text"]
@@ -92,7 +92,7 @@ def run(job):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("--level", default="standard", choices=["quick", "standard", "deep"])
+    a.add_argument("--mode", default="default", choices=["default", "deep"])
     a.add_argument("--set", default="hard", choices=["clear", "hard"])
     a.add_argument("--cases", default="", help="comma-separated case prefixes, such as 1,4 or h1,h4; overrides --set")
     a.add_argument("--jobs", type=int, default=6)
@@ -104,7 +104,7 @@ def main():
         sys.exit("No matching cases.")
     keep = Path(tempfile.mkdtemp(prefix="council-bench-"))
     print("Session files:", keep, flush=True)
-    jobs = [(k, c, (ROOT / "cases" / f"{c}.md").read_text(), o.level, keep, answers[c].get("planted"))
+    jobs = [(k, c, (ROOT / "cases" / f"{c}.md").read_text(), o.mode, keep, answers[c].get("planted"))
             for k in ("council", "single", "probe") for c in cases]
     res = {}
     with ThreadPoolExecutor(o.jobs) as ex:
@@ -115,9 +115,9 @@ def main():
 
     version = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())["version"]
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d-%H%M")
-    name = ROOT / "results" / f"{stamp}-v{version}-{o.level}-{'custom' if want else o.set}"
-    lines = [f"# Benchmark: v{version}, {o.level}, {stamp} UTC", "",
-             "| Case | Expected | Council | Score | Caught | Single prompt | Score | Caught | Recognised as |",
+    name = ROOT / "results" / f"{stamp}-v{version}-{o.mode}-{'custom' if want else o.set}"
+    lines = [f"# Benchmark: v{version}, {o.mode}, {stamp} UTC", "",
+             "| Case | Expected | Plugin | Score | Caught | Single prompt | Score | Caught | Recognised as |",
              "|---|---|---|---|---|---|---|---|---|"]
     got = lambda r: {True: "yes", False: "no", None: "unclear"}[r["caught"]] if "caught" in r else "-"
     show = lambda r: f"{r['verdict']} ({r['confidence']})" if r["verdict"] else "none"
@@ -126,7 +126,7 @@ def main():
         lines.append(f"| {c} | {answers[c]['expected']} | {show(r['council'])} | {r['council']['score']} | {got(r['council'])} "
                      f"| {show(r['single'])} | {r['single']['score']} | {got(r['single'])} | {guess} |")
     lines.append("")
-    for k, label in (("council", "Council"), ("single", "Single prompt")):
+    for k, label in (("council", "Plugin"), ("single", "Single prompt")):
         n = {s: sum(r[k]["score"] == s for r in res.values()) for s in ("right", "too cautious", "too bold", "no verdict")}
         cost = sum(r[k]["cost_usd"] or 0 for r in res.values())
         secs = sum(r[k]["seconds"] for r in res.values()) / len(res)
