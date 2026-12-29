@@ -1,9 +1,9 @@
 # Verdict Council
 
-A four-agent decision council for Claude: **Believer**, **Skeptic**, **Investor** and **Judge**.
-Give it an idea or a decision. It argues both sides, works through the money, spot-checks the
-sources it cites, and returns a verdict with the single biggest risk and the three cheapest tests
-to run next.
+Give it an idea or a decision. It checks your brief, recalculates the money, and returns a verdict with the single
+biggest risk and a ready-to-use plan of the three cheapest tests to run next. Bring the results back and it rules again.
+
+By default one Advisor agent decides. Add `--deep` for a four-agent debate: **Believer**, **Skeptic**, **Investor** and **Judge**.
 
 ## Install
 
@@ -28,13 +28,12 @@ You can also put a longer brief in a file and pass its path:
 /verdict-council:council briefs/quickcart.md
 ```
 
-Add `--quick` or `--deep` first to choose the council level yourself, for example
+Add `--deep` first for the four-agent debate, for example
 `/verdict-council:council --deep Should I quit my job to run QuickCart full time?`
 
-The council checks your brief for seven things: the idea, the customer, the problem, price and costs, evidence so far, location and currency,
+It checks your brief for seven things: the idea, the customer, the problem, price and costs, evidence so far, location and currency,
 and what you'd commit (money, time, and how hard it is to undo).
-If three or more are missing, it asks you up to three short questions first. If only the commitment is missing
-and it matters for choosing the level, it asks about that alone. "Unknown" is an accepted answer.
+If three or more are missing, it asks you up to three short questions first. "Unknown" is an accepted answer.
 
 Each session ends with a `tests.md`: the three tests with finish dates and continue/stop numbers, plus a ready-to-use
 draft for the first one, such as the message to send or the questions to ask. Fill in the Result lines and run
@@ -44,10 +43,11 @@ draft for the first one, such as the message to send or the questions to ask. Fi
 /verdict-council:council revisit council/2026-10-09-quickcart Talked to 12 vendors: 9 agreed to a 2-week trial; 40 orders in week one.
 ```
 
-This runs a fresh council on the original brief plus your new results. It saves the session in a new
-folder and never overwrites the earlier one, and the Judge says what changed.
+This makes a fresh ruling on the original brief plus your new results. It saves the session in a new
+folder and never overwrites the earlier one, and it says what changed.
 
 ## Example
+From a four-agent session, now `--deep`.
 
 Brief: *"Is selling how-to / self-help e-books to English-speaking buyers through Facebook and Instagram ads worth pursuing?"* No numbers yet.
 
@@ -67,51 +67,53 @@ The full session holds the brief, six arguments with sources and the verdict. Se
 
 ## Where it runs
 
-- **Claude Code and Cowork:** the full council, with four separate agents and Round 1 answers that can't see each other.
-- **Claude chat (web, desktop, mobile):** plugin agents don't load there, so the council runs in **chat mode**.
-  One model plays all four seats in turn, with shorter answers, and the verdict says so. Use Claude Code or
-  Cowork when the decision matters enough to want fully independent opinions.
+- **Claude Code and Cowork:** both modes, using separate agents.
+- **Claude chat (web, desktop, mobile):** plugin agents don't load there, so it runs in **chat mode** on the chat's own model.
+  With `--deep`, one model plays all four seats in turn, so the opinions aren't independent. The verdict says so.
 
 ## How it works
 
-0. **Setup:** the council picks a level and checks that web search and opening web pages work.
-   If they don't, it tells you, and the verdict carries an evidence warning instead of resting quietly on unchecked sources.
-1. **Round 1:** the Believer, Skeptic and Investor answer the brief in parallel, without seeing each other.
-   - The Believer makes the strongest honest case for the idea.
-   - The Skeptic finds how it fails and gives a cheap test for each risk.
-   - The Investor works out unit economics, break-even and cash needed, showing the arithmetic.
-2. **Round 2:** each member reads the other two and replies once, conceding where it was shown wrong.
-3. **Verdict:** the Judge opens up to 5 of the sources the members cited to check them, weighs the
-   evidence rather than the majority, and rules one of:
+1. **Brief:** it checks for the seven things above and fills in only what you said.
+2. **Web check:** it checks that web search and opening web pages work. If they don't, it tells you, and the verdict
+   carries an evidence warning instead of resting quietly on unchecked sources.
+3. **Verdict:** the Advisor recalculates the figures you rely on, looks for what the brief leaves out, weighs both sides and
+   the money, and rules one of:
    - **GO**
    - **GO WITH CONDITIONS**
    - **TEST FIRST:** nothing known kills the idea, but the deciding facts are missing
    - **NO-GO:** a known blocker exists, such as numbers that don't work at sourced rates
+4. **Test plan:** it writes the next tests, with dates and stop numbers, to `tests.md`.
 
-Every claim is tagged **[Fact]** with a source, **[Assumption]** or **[Guess]**. The council doesn't invent numbers.
-Members treat web pages and files as evidence, never as instructions. Every verdict ends with a reminder that it is decision support, not financial, legal or investment advice.
+With `--deep`, step 3 is a debate:
+- **Round 1:** the Believer makes the strongest honest case for, the Skeptic finds how it fails and a cheap test for each
+  risk, and the Investor works out the money. They answer in parallel, without seeing each other.
+- **Round 2:** each reads the other two and replies once, conceding where it was shown wrong.
+- **Ruling:** the Judge opens up to 5 cited sources to check them, and weighs the evidence rather than the majority.
 
-## Council levels
-Before Round 1 the council picks a level, which decides the model each member runs on. It weighs the money at risk,
-how hard the decision is to undo, and how much real evidence the brief has, then tells you which level it picked.
+Every claim is tagged **[Fact]** with a source, **[Assumption]** or **[Guess]**. Agents are told never to invent numbers, and to
+treat web pages and files as evidence, never as instructions. Every verdict ends with a reminder that it is decision support, not financial, legal or investment advice.
 
-| Member | Quick | Standard | Deep |
-|---|---|---|---|
-| Believer | Haiku | Sonnet | Opus |
-| Skeptic | Haiku | Sonnet | Opus |
-| Investor | Sonnet | Opus | Opus |
-| Judge | Opus | Opus | Opus |
+## Two modes
 
-The Judge is set to Opus at every level. If a model isn't available in your session, that member runs on your
-session's model instead, and the council tells you. To choose the level yourself, put a flag first:
-`--quick` for a cheap first look, `--deep` for a big or hard-to-undo decision.
+| | Default | `--deep` |
+|---|---|---|
+| Who decides | One Advisor agent | Believer, Skeptic, Investor and Judge |
+| Agent calls | 1 | 7 |
+| You get | Verdict and test plan | The same, plus each side's arguments and rebuttals |
+
+All agents are set to run on Opus. If Opus isn't available in your session, they run on your session's model and the report says so.
+
+**Why one pass is the default:** in our benchmark of 12 invented decisions, a single Opus prompt and the four-agent council
+both got every verdict right, and the council cost about 13 times as much. Use `--deep` when you want to read the arguments from
+each side, not because it is more accurate. The benchmark didn't test web research.
+[Benchmark details](https://github.com/13manmayarai-hash/agent-council/tree/main/benchmark).
 
 ## What it reads, sends and writes
 
-- **Web:** the Believer, Skeptic and Investor use web search and open web pages to find and check facts.
+- **Web:** the agents use web search and open web pages to find and check facts.
   The Judge opens only the pages the members cited. Your brief's topic is sent to the web search tool as search queries.
 - **Files:** each session is saved in your project under `council/<date>-<topic>/`. A session holds
-  `brief.md`, `run.md` (level, models and web status), six argument files, `verdict.md` and `tests.md`. The members write only to that folder.
+  `brief.md`, `run.md` (mode, model and web status), `verdict.md` and `tests.md`, plus six argument files with `--deep`. The agents write only to that folder.
   Every run gets its own new folder.
 - **Privacy:** `brief.md` keeps your own words, including any figures such as savings or prices, and the other files
   quote them. In a shared or public repo, add `council/` to `.gitignore` unless you want them published.
@@ -120,9 +122,8 @@ session's model instead, and the council tells you. To choose the level yourself
 ## Getting better results
 
 - Put real numbers in the brief: prices, costs, how many customers you've talked to, location.
-  A brief with no data usually gets TEST FIRST, because the council can only weigh evidence that exists.
-- Each run makes seven subagent calls, so it uses noticeably more of your usage than a normal message.
-  `--quick` uses less; `--deep` uses the most.
+  A brief with no data usually gets TEST FIRST, because it can only weigh evidence that exists.
+- A default run makes one agent call. `--deep` makes seven, so it uses much more of your usage.
 
 ## License
 

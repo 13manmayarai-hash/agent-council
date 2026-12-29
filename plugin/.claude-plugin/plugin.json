@@ -1,8 +1,8 @@
 {
   "name": "verdict-council",
   "displayName": "Verdict Council",
-  "version": "1.4.0",
-  "description": "A four-agent decision council (Believer, Skeptic, Investor, Judge) that debates an idea, checks the money, spot-checks sources, and returns a verdict with the biggest risk and three cheap next tests.",
+  "version": "2.0.0",
+  "description": "Get a verdict on an idea or decision: it checks your brief and the numbers, names the biggest risk, and writes a plan of cheap tests to run next. Add --deep for a four-agent debate (Believer, Skeptic, Investor, Judge).",
   "author": {
     "name": "Rajiv Prasad",
     "url": "https://github.com/13manmayarai-hash"

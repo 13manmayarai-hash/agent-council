@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 (2026-12-29)
+- **One pass is now the default.** A new Advisor agent decides alone on Opus, with the same brief check, web check, verdict
+  types, test plan and revisits. In the benchmark, four agents gave no better verdicts than one prompt, at about 13 times the cost.
+- **`--deep` runs the four-agent council,** with every member on Opus.
+- **Quick and Standard are gone.** `--quick` and `--standard` still work, but run the default pass and say so.
+- Chat mode follows the same two modes.
+
 ## 1.4.0 (2026-12-29)
 - **Test plan:** each session now ends with a `tests.md`: every test with a finish date, its continue and stop numbers,
   a blank Result line, and a ready-to-use draft for the first test.

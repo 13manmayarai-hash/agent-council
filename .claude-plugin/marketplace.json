@@ -1,6 +1,6 @@
 {
   "name": "verdict-council",
-  "description": "Verdict Council: a four-agent decision council plugin for Claude Code.",
+  "description": "Verdict Council: a decision plugin for Claude Code.",
   "owner": {
     "name": "Rajiv Prasad",
     "url": "https://github.com/13manmayarai-hash"
@@ -9,7 +9,7 @@
     {
       "name": "verdict-council",
       "source": "./plugin",
-      "description": "A four-agent decision council (Believer, Skeptic, Investor, Judge) that debates an idea, checks the money, spot-checks sources, and returns a verdict with the biggest risk and three cheap next tests."
+      "description": "Get a verdict on an idea or decision: it checks your brief and the numbers, names the biggest risk, and writes a plan of cheap tests to run next. Add --deep for a four-agent debate (Believer, Skeptic, Investor, Judge)."
     }
   ]
 }
