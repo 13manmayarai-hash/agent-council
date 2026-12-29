@@ -17,7 +17,7 @@ installed verdict-council plugin they are listed as `verdict-council:believer`, 
 
 **Chat mode:** if neither form of the member agents is available, or you can't launch subagents at all
 (as in Claude chat, where plugin agents aren't loaded), don't stop. Read `chat-mode.md` in this skill's
-folder and follow its steps instead of steps 0 to 7 below. It says which parts of these steps to reuse.
+folder and follow its steps instead of steps 0 to 8 below. It says which parts of these steps to reuse.
 You play each member yourself, in turn.
 
 ## 0. Prepare the brief
@@ -30,7 +30,9 @@ You play each member yourself, in turn.
     one they mean. Otherwise it isn't a revisit: treat the whole argument as a normal brief
     (for example "revisit our pricing strategy").
   - Read that folder's `brief.md` and `verdict.md`.
-  - If the user gave no new results, ask what happened with the earlier tests, then continue.
+  - Read its `tests.md` too, if there is one. Results the user filled in there count as new results, as does
+    anything in the argument. If the two disagree, ask which is right.
+  - If there are no new results in either place, ask what happened with the earlier tests, then continue.
   - Write a new brief containing: the original brief unchanged, then a "Previous verdict" section
     quoting the earlier verdict, confidence and three tests, then a "New results since <date>"
     section with only what the user reported.
@@ -54,6 +56,9 @@ You play each member yourself, in turn.
 - **Session folder:** `council/<YYYY-MM-DD>-<short-slug>`. Before writing anything, check whether that folder
   already exists. If it does, add `-2` to the name, then `-3` and so on, until the name is unused. Every session,
   including a revisit, gets its own new folder. Never write into an earlier session's folder.
+  If you can run shell commands, claim the folder with a plain `mkdir <folder>` (make `council/` first, and don't
+  use `-p` for the session folder). It fails if the folder exists, so two sessions started together can't share
+  one: on failure, try the next number.
 - Write the final brief to `<session folder>/brief.md` using this layout:
   ```
   # Brief: <idea name>
@@ -96,7 +101,7 @@ The level decides which model each member runs on.
 
 When you launch each member in the steps below, set its model from this table.
 If a launch fails because that model isn't available, launch it again without setting a model
-and note the fallback in `run.md`. It then runs on the session's own model, which may be weaker, so step 7
+and note the fallback in `run.md`. It then runs on the session's own model, which may be weaker, so step 8
 must tell the user.
 
 ## 2. Check web access
@@ -146,13 +151,41 @@ with its agent and round), plus: "Write your verdict to <session folder>/verdict
 After each step, confirm each expected file exists and is not empty. If a member returned an answer
 but its file is missing or empty, save the returned answer to that file yourself, exactly as written.
 
-## 7. Report back
+## 7. Write the test plan
+Turn the verdict's next tests into `<session folder>/tests.md`, so the user can act on them and bring results back:
+```
+# Test plan: <idea name>
+Verdict: <verdict>, <date>. Fill in the Result lines, then run: <command> revisit <session folder>
+
+## Test 1: <name>
+- [ ] Done
+- Finish by: <today plus the test's length, at most 14 days, as YYYY-MM-DD>
+- How: <from verdict.md>
+- Continue if: <from verdict.md, word for word>
+- Stop if: <from verdict.md, word for word>
+- Result:
+
+(the same for each other test)
+
+## Ready to use for test 1
+<the one thing the user needs to start>
+```
+- `<command>` is the command the user ran, `/verdict-council:council` or `/council`.
+- Copy the thresholds exactly. Don't add tests or change what counts as continue or stop. If one test must wait
+  for another, date it after that one.
+- "Ready to use" is a finished draft of whatever test 1 needs first: the message to send, the interview questions,
+  the offer page text or an empty tracking table. Use only facts from the brief, and put `[square brackets]` where
+  the user must fill something in. Interview questions ask what people did and paid, and don't lead them to a yes.
+- Leave every Result line empty. Never fill one in yourself, and never send or publish the draft.
+
+## 8. Report back
 - Tell the user the verdict line, confidence, biggest risk and the three next tests —
   quoted from `verdict.md`, not rewritten. For a revisit, also quote "What changed since last time".
   If the verdict has an evidence warning, quote it too.
 - Say which level ran. If `run.md` lists a fallback, say which member ran without its set model. If it was the
   Judge, say plainly that the verdict may not have come from Opus.
-- Give the path to the session folder.
+- Give the path to the session folder. Point to `tests.md`, say what is ready to use for test 1, and give the
+  exact revisit command for when the results are in.
 - Do not add your own opinion of the idea unless the user asks.
 
 ## Rules

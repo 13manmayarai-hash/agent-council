@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0 (2026-12-29)
+- **Test plan:** each session now ends with a `tests.md`: every test with a finish date, its continue and stop numbers,
+  a blank Result line, and a ready-to-use draft for the first test.
+- **Easier revisits:** `revisit <folder>` reads results filled in there, so you don't have to retype them.
+- **Safer session folders:** where shell commands are available, the folder is claimed in one step, so two sessions
+  started together can't share it.
+- **Benchmark** (in the repository, not the plugin): five disguised real decisions with known outcomes, run against a
+  single plain prompt.
+
 ## 1.3.1 (2026-12-29)
 - **No overwritten sessions:** every run gets a new folder. If the name is taken, `-2`, `-3` and so on is added.
 - **Model fallback is reported:** if a member, including the Judge, can't run on its set model, the final report says so.
