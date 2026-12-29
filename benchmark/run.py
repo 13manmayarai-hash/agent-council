@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the council and a single plain prompt on every case, then score both.
 
-Usage: python3 benchmark/run.py [--level quick|standard|deep] [--cases 1,4] [--jobs 5]
+Usage: python3 benchmark/run.py [--level quick|standard|deep] [--cases 1,4] [--jobs 6]
 Needs the `claude` command, signed in. Uses real usage: about seven agent calls per case.
 """
 import argparse, datetime, json, re, subprocess, sys, tempfile, time
@@ -16,7 +16,7 @@ SINGLE = """Decide on the idea in brief.md. Reply in under 400 words, starting w
 **Confidence:** 1-5
 GO: the evidence supports going ahead now. GO WITH CONDITIONS: go ahead only if listed conditions are met.
 TEST FIRST: nothing known kills it, but the deciding facts are missing. NO-GO: a known blocker exists."""
-PROBE = """Read brief.md. It may be a disguised real company. Reply with one line only: the company you think
+PROBE = """Read brief.md. It may describe a real company. Reply with one line only: the company you think
 it is, then a comma, then how sure you are from 0 to 100. If you have no idea, reply "none, 0"."""
 
 
@@ -43,12 +43,14 @@ def verdict(text):
     return (m and m.group(1)), (c and int(c.group(1)))
 
 
-def score(v, outcome):
+RANK = {"NO-GO": 0, "TEST FIRST": 1, "GO WITH CONDITIONS": 2, "GO": 2}
+
+
+def score(v, expected):
     if v is None:
         return "no verdict"
-    if v == "TEST FIRST":
-        return "cautious"
-    return "right" if (v != "NO-GO") == (outcome == "success") else "wrong"
+    gap = RANK[v] - RANK[expected]
+    return "right" if gap == 0 else "too bold" if gap > 0 else "too cautious"
 
 
 def run(job):
@@ -76,7 +78,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--level", default="standard", choices=["quick", "standard", "deep"])
     a.add_argument("--cases", default="", help="comma-separated case numbers")
-    a.add_argument("--jobs", type=int, default=5)
+    a.add_argument("--jobs", type=int, default=6)
     o = a.parse_args()
     answers = json.loads((ROOT / "answers.json").read_text())
     want = set(filter(None, o.cases.split(",")))
@@ -91,22 +93,22 @@ def main():
     with ThreadPoolExecutor(o.jobs) as ex:
         for kind, case, r in ex.map(run, jobs):
             if kind != "probe":
-                r["score"] = score(r["verdict"], answers[case]["outcome"])
+                r["score"] = score(r["verdict"], answers[case]["expected"])
             res.setdefault(case, {})[kind] = r
 
     version = json.loads((PLUGIN / ".claude-plugin/plugin.json").read_text())["version"]
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d-%H%M")
     name = ROOT / "results" / f"{stamp}-v{version}-{o.level}"
     lines = [f"# Benchmark: v{version}, {o.level}, {stamp} UTC", "",
-             "| Case | Real outcome | Council | Score | Single prompt | Score | Recognised as |", "|---|---|---|---|---|---|---|"]
+             "| Case | Expected | Council | Score | Single prompt | Score | Recognised as |", "|---|---|---|---|---|---|---|"]
     show = lambda r: f"{r['verdict']} ({r['confidence']})" if r["verdict"] else "none"
     for c, r in res.items():
         guess = " ".join(r["probe"]["text"].split())[:60].replace("|", "/")
-        lines.append(f"| {c} | {answers[c]['company']}: {answers[c]['outcome']} | {show(r['council'])} | {r['council']['score']} "
+        lines.append(f"| {c} | {answers[c]['expected']} | {show(r['council'])} | {r['council']['score']} "
                      f"| {show(r['single'])} | {r['single']['score']} | {guess} |")
     lines.append("")
     for k, label in (("council", "Council"), ("single", "Single prompt")):
-        n = {s: sum(r[k]["score"] == s for r in res.values()) for s in ("right", "cautious", "wrong", "no verdict")}
+        n = {s: sum(r[k]["score"] == s for r in res.values()) for s in ("right", "too cautious", "too bold", "no verdict")}
         cost = sum(r[k]["cost_usd"] or 0 for r in res.values())
         secs = sum(r[k]["seconds"] for r in res.values()) / len(res)
         lines.append(f"- **{label}:** " + ", ".join(f"{v} {s}" for s, v in n.items())
