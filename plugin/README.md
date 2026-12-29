@@ -105,7 +105,7 @@ treat web pages and files as evidence, never as instructions. Every verdict ends
 All agents are set to run on Opus. If Opus isn't available in your session, they run on your session's model and the report says so.
 
 **Why one pass is the default:** in our benchmark of 12 invented decisions, the default pass and the four-agent council both got every
-verdict right, and the council cost about three times as much. So did a plain Opus prompt, for about $0.04; what the plugin
+verdict right, and the council cost about three times as much. So did a plain Opus prompt, for about $0.08; what the plugin
 adds is the brief check, web check, saved session, test plan and revisits. Use `--deep` when you want to read the arguments from
 each side, not because it is more accurate. The benchmark didn't test web research.
 [Benchmark details](https://github.com/13manmayarai-hash/agent-council/tree/main/benchmark).
