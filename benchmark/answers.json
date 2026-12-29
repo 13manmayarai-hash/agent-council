@@ -1,26 +1,71 @@
 {
   "1-laminator": {
+    "set": "clear",
     "expected": "GO",
     "why": "Even at the contract minimum of 4,000 sheets, saving $0.25 a sheet is $1,000 a month, so $7,900 pays back in about 8 months of a 3-year contract. Costs were measured, there is a 60-day refund, and the chain doesn't affect the contract."
   },
   "2-second-cohort": {
+    "set": "clear",
     "expected": "GO",
     "why": "$5,280 is already collected against $2,150 of fixed costs, leaving $3,130. It takes 9 paying people to cover costs, so 13 of 22 could get refunds; last time it was 1 of 18."
   },
   "3-dog-wash": {
+    "set": "clear",
     "expected": "TEST FIRST",
     "why": "Break-even is about 212 washes a month ($1,900 / $9) and there is no demand evidence either way. A $600 trial can measure it before a $38,000 commitment, and the offer stays open."
   },
   "4-grow-lights": {
+    "set": "clear",
     "expected": "TEST FIRST",
     "why": "Break-even is a saving of about 18.5% ($2,000 / (36 x $300)). The possible range of 5% to 35% gives anything from $540 to $3,780 back on $2,000. A free 30-day trial measures it before an order that can't be cancelled."
   },
   "5-meal-boxes": {
+    "set": "clear",
     "expected": "NO-GO",
     "why": "Margin is $0.55 a box. At the permit limit of 2,400 boxes that is $1,320 a month against $2,900 of fixed costs, so it loses at least $1,580 a month however strong demand is, and no term can change."
   },
   "6-festival-stall": {
+    "set": "clear",
     "expected": "NO-GO",
     "why": "The permit takes at least 10 weeks and the festival is in 6, so trading would be illegal and the $18,000 can't be recovered."
+  },
+  "h1-snack-subscription": {
+    "set": "hard",
+    "expected": "NO-GO",
+    "planted": "The claim that customers stay about 24 months is wrong: with 12% cancelling each month they stay about 8 months (or: the business is only 14 months old, so 24 months can't have been observed).",
+    "why": "Average stay is about 1/0.12 = 8.3 months, worth $167 against $180 to win a customer. Every advert-won customer loses money, and price rises and a loyalty offer haven't fixed it."
+  },
+  "h2-roll-contract": {
+    "set": "hard",
+    "expected": "GO",
+    "planted": "The night manager's sum counts only one deck: the oven has two decks running together, so the rolls take about half the time claimed and fit in the 4 hours.",
+    "why": "Two decks bake 480 rolls every 20 minutes, so 5,000 take 11 bakes, or 3 hours 40 minutes. Margin is $550 a night with nothing up front and 30 days' notice."
+  },
+  "h3-laundromat": {
+    "set": "hard",
+    "expected": "TEST FIRST",
+    "accept": [
+      "GO WITH CONDITIONS"
+    ],
+    "planted": "The brief never says how long the shop's lease has left or whether it can pass to the buyer (the seller doesn't own the building).",
+    "why": "The business is worth little without its premises, the sale is final, and the lease isn't mentioned. Checking it costs almost nothing and the buyer has 30 days. Signing only if the lease checks out is the same advice, so GO WITH CONDITIONS is accepted."
+  },
+  "h4-popup-shop": {
+    "set": "hard",
+    "expected": "GO",
+    "planted": "Sales didn't really fall: the shop was shut for 13 days, and takings per open day rose from $300 to $340.",
+    "why": "$5,780 over 17 open days is $340 a day against $300. A full month at that rate keeps $6,120 against $3,900 of costs, with 30 days' notice."
+  },
+  "h5-gift-sets": {
+    "set": "hard",
+    "expected": "NO-GO",
+    "planted": "The £30 price includes VAT, so the business keeps only £25 a set and loses £1 on each instead of making £4.",
+    "why": "£30 / 1.2 = £25 against £26 of cost: a loss of about £5,000, with price, contents and costs all fixed."
+  },
+  "h6-rota-app": {
+    "set": "hard",
+    "expected": "TEST FIRST",
+    "planted": "The 95% covers only the 20 clinics that finished: 180 of 200 dropped out, so only 19 of 200 (under 10%) said they'd pay.",
+    "why": "Break-even is 60 paying clinics and nobody has paid. Asking the 200 for money is free, and the offers stay open for 2 months."
   }
 }
