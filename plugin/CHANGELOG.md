@@ -7,7 +7,7 @@
 - **Safer session folders:** where shell commands are available, the folder is claimed in one step, so two sessions
   started together can't share it.
 - **Benchmark** (in the repository, not the plugin): five disguised real decisions with known outcomes, run against a
-  single plain prompt.
+  single plain prompt. The first run did not show the council beating the single prompt; see `benchmark/README.md`.
 
 ## 1.3.1 (2026-12-29)
 - **No overwritten sessions:** every run gets a new folder. If the name is taken, `-2`, `-3` and so on is added.
