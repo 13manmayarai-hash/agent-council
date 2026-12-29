@@ -111,9 +111,9 @@ def main():
         secs = sum(r[k]["seconds"] for r in res.values()) / len(res)
         lines.append(f"- **{label}:** " + ", ".join(f"{v} {s}" for s, v in n.items())
                      + f". Reported cost ${cost:.2f} in total, {secs:.0f} seconds per case on average.")
-    name.with_suffix(".md").write_text("\n".join(lines) + "\n")
-    name.with_suffix(".json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
-    print("\n".join(lines), "\nSaved", name.with_suffix(".md"))
+    Path(f"{name}.md").write_text("\n".join(lines) + "\n")
+    Path(f"{name}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
+    print("\n".join(lines), "\nSaved", Path(f"{name}.md"))
 
 
 if __name__ == "__main__":
