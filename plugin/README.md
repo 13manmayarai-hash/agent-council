@@ -14,7 +14,7 @@ In Claude Code:
 /plugin install verdict-council@verdict-council
 ```
 
-Once it's listed in Anthropic's plugin directory, you can also add **Verdict Council** from there.
+Or add **Verdict Council** from Anthropic's plugin directory.
 
 ## Use
 
@@ -63,7 +63,7 @@ The biggest risk it named: a $17 book nets about $14–15 after fees, while ads 
 | Pre-sell a $100+ follow-up product to about 20 warm contacts | 2–3 paid pre-orders | Zero pre-orders |
 | A capped ad test (about $500) | Click-through of at least 1% and about $35 or less per sale | Click-through under 1%, or more than $50 per sale |
 
-The full session holds the brief, six arguments with sources and the verdict. See [pull request #4](https://github.com/13manmayarai-hash/agent-council/pull/4) in this repo.
+The full session held the brief, six arguments with sources and the verdict.
 
 ## Where it runs
 

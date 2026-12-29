@@ -8,7 +8,7 @@ By default one Advisor agent decides. Add `--deep` for a four-agent debate: **Be
 ## Install
 **As a plugin (recommended):** the plugin lives in the [`plugin/`](plugin/) folder.
 - In Claude Code: `/plugin marketplace add 13manmayarai-hash/agent-council`, then `/plugin install verdict-council@verdict-council`
-- From the plugin directory on claude.ai, once it's listed, add **Verdict Council**.
+- Or add **Verdict Council** from the plugin directory on claude.ai.
 - Or load it locally in Claude Code with `claude --plugin-dir ./plugin`.
 
 As a plugin, the command is `/verdict-council:council` and the agents are `verdict-council:advisor`, `verdict-council:believer` and so on.
@@ -71,7 +71,7 @@ each side, not because it is more accurate. The benchmark didn't test web resear
 
 ## Rules every agent follows
 - Every claim is tagged **[Fact]** (with source), **[Assumption]** or **[Guess]**. No invented numbers.
-- With `--deep`, the Skeptic must give a cheap test for each risk. the Investor must show arithmetic.
+- With `--deep`, the Skeptic must give a cheap test for each risk. The Investor must show arithmetic.
 - The Judge does no new research. It opens only the sources members cited, and marks unsupported claims as unsupported.
 
 ## Better results
