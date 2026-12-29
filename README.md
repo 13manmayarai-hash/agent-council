@@ -43,6 +43,8 @@ so it switches to **chat mode**: one model plays every seat in turn and the verd
    - **NO-GO** means a known blocker, such as numbers that don't work at sourced rates.
 
 Everything is saved to `council/<date>-<slug>/` (brief, run settings, six arguments, verdict), so you can review or rerun later.
+Each run gets its own new folder. Sessions keep your own words and figures, so in a shared or public repo,
+add `council/` to `.gitignore` unless you want them published.
 
 ## Council levels
 Before Round 1 the council picks a level, which decides the model each member runs on. It weighs the money at risk,
@@ -55,7 +57,8 @@ how hard the decision is to undo, and how much real evidence the brief has, then
 | Investor | Sonnet | Opus | Opus |
 | Judge | Opus | Opus | Opus |
 
-The Judge always runs on Opus. To choose the level yourself, put a flag first:
+The Judge is set to Opus at every level. If a model isn't available in your session, that member runs on your
+session's model instead, and the council tells you. To choose the level yourself, put a flag first:
 `--quick` for a cheap first look, `--deep` for a big or hard-to-undo decision.
 
 ## Rules every agent follows

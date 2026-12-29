@@ -21,9 +21,13 @@ source of truth for Claude Code and Cowork. Keep the two in step when either cha
   everything in your reply.
 
 ## Steps
-1. **Brief:** prepare it exactly as step 0 of the skill says, including the six-field check and the
-   questions for missing fields.
-2. **Web check:** run step 2 of the skill if you have web search and page opening. Record what works.
+These replace steps 0 to 7 of the skill. Use a skill step only where one is named here.
+
+1. **Brief:** prepare it exactly as step 0 of the skill says, including the seven-field check, the
+   revisit check and the questions for missing fields. Skip its question about commitment alone, which only
+   serves the level choice. If you can't create files, skip the session folder and the line about where it is saved.
+2. **Web check:** run step 2 of the skill if you have web search and page opening. Record what works, in
+   `run.md` if you can create files. There, write "Level: none (chat mode)" and "Models: this chat's model".
    If you have neither, say so in one line, and tag every outside claim [Assumption].
 3. **Round 1:** write the Skeptic, Investor and Believer answers, each under its own heading, following
    its role card.
@@ -32,7 +36,8 @@ source of truth for Claude Code and Cowork. Keep the two in step when either cha
    as the card says.
 6. **Report back:** show the verdict in full. Above the rounds, give one line: "Ran in chat mode: one
    model played all four seats, so Round 1 wasn't independent. For four separate agents, use Claude Code
-   or Cowork."
+   or Cowork." Don't name a level or suggest rerunning with `--quick` or `--deep`. If you saved files, say
+   where. Don't add your own opinion of the idea unless the user asks.
 
 ## Rules for every seat
 - Tag every claim **[Fact]** with a source (URL, or "from the brief"), **[Assumption]** or **[Guess]**.
