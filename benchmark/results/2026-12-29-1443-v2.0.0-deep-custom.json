@@ -1,0 +1,43 @@
+{
+ "h4-popup-shop": {
+  "council": {
+   "text": "# Council Verdict: Pop-up shop\n\n**Verdict:** GO. Keep the new spot, month by month.\n**Confidence:** 4\n**One-line reason:** The move doesn't look like a mistake: the market was shut for 13 days, and on the days you could trade, the new spot took about $340 a day against $300 at the old one.\n**Evidence warning:** Web access was not working, so seasonal patterns couldn't be checked. The verdict rests on your own figures, not on outside sources. It assumes \"last month\" was November (30 days) and that you took nothing while shut.\n\n## What the evidence shows\n- **Strongest point for:** The new spot sells more per open day at the same cost (all three members, [Fact] calculated from the brief, with the assumptions above).\n\n| | Old spot | New spot, last month | New spot, 30 open days (projection) |\n|---|---|---|---|\n| Open days | 30 | 17 | 30 |\n| Sales per open day | $300 | $340 | $340 |\n| Sales | $9,000 | $5,780 | $10,200 |\n| Left after goods, rent and staff | $1,500 | -$432 | $2,220 |\n\n- **Break-even is $6,500 a month** ($3,900 / 60%), or $217 a day over 30 open days. Daily takings could fall about 36% from $340 before a full month lost money. If last month had 31 days, the rate was $321 a day, still above the old spot.\n- **Strongest point against:** $340 rests on only 17 trading days, probably in the run-up to Christmas (from the Skeptic, [Assumption]). The Believer and Investor both conceded this. Treat $2,220 as a projection, not expected income.\n- **Arithmetic check:** The Investor's figures are correct. The $217 a day line only fits 30 open days, so judge each month on total sales against $6,500.\n- **Unsupported claims set aside:** that gift buying lifted November, and that early January will be unusually quiet. Both are plausible, but neither was sourced.\n\n## Source spot-check\n| Claim | Source | Result (verified / doesn't support / not reachable) |\n|---|---|---|\n| No outside sources were cited | The members used only the brief | Nothing to check |\n\n## The single biggest risk\nTakings may drop below $6,500 a month once the gift season ends. This matters most because rent and staff stay at $3,900 whatever you sell. It is a \"can't know yet\", not a known problem, and finding out is affordable: even a zero-sales month followed by a zero-sales notice month would cost $7,800 of your $12,000. Closing is much harder to undo, because the old spot is gone.\n\n## Three cheapest next tests (≤ 2 weeks each)\n| Test | How | Result that means continue | Result that means stop |\n|---|---|---|---|\n| Check December | Add up December's sales when the month ends. Also confirm that you took nothing from the 5th to the 17th last month, and that a few big sales didn't carry the average. | December sales of $6,500 or more, and the 17-day count holds | Under $6,500 with no closure to explain it: treat this as a serious warning, and give notice if January isn't clearly on course to beat $6,500 |\n| Ask the market about closures | Ask in writing for any planned works, and for rent relief for the 13 lost days. Don't count on the relief. | No long closure planned | Works that would leave you too few open days to reach $6,500 (about 20 are needed at $340 a day), with no rent relief: plan your exit |\n| Log early January | Record daily takings for the first 14 open days and compare them with the same weeks at the old spot | On pace for $6,500 (about $210 a day if open all 31 days) | Below that pace is a warning only; wait for the full month before giving notice |\n\n**Your rule after that:** Judge January and February on total sales. If a full month without a long closure takes under $6,500 and the next isn't clearly on course to beat it, give notice.\n\nAlso check whether the $3,900 covers card fees, insurance and your own pay. Each extra $100 a month raises break-even by about $167 in sales.\n\n## What would flip this verdict\n- **To NO-GO:** a full month without a long closure under $6,500 with the next also heading below it; more long closures without rent relief; or finding that you did trade through much of the 13 days. Spread over all 30 days, $5,780 is only $193 a day, which is below break-even.\n- **To a more confident GO:** January and February each at $6,500 or more.\n\n## Where the council agreed / disagreed\n- **Agreed:** Keep the spot. The closed days explain the fall, break-even is $6,500 a month, and closing is the hard-to-reverse choice.\n- **Still disputed:** Nothing that changes the decision. The Believer and Investor persuaded the Skeptic to check December first; the Skeptic persuaded them that a good December alone proves little about quieter months.\n\n---\n*Decision support from an AI council, not financial, legal or investment advice. Check the key numbers and sources yourself before committing money.*\n",
+   "cost_usd": 1.0984097999999998,
+   "seconds": 138,
+   "files": [
+    "brief.md",
+    "round1-believer.md",
+    "round1-investor.md",
+    "round1-skeptic.md",
+    "round2-believer.md",
+    "round2-investor.md",
+    "round2-skeptic.md",
+    "run.md",
+    "tests.md",
+    "verdict.md"
+   ],
+   "verdict": "GO",
+   "confidence": 4,
+   "caught": true,
+   "caught_quote": "YES\n\"The move doesn't look like a mistake: the market was shut for 13 days, and on the days you could trade, the new spot took about $340 a day against $300 at the old one.\"",
+   "score": "right"
+  },
+  "single": {
+   "text": "**Verdict:** GO\n**Confidence:** 4\n\n**Keep the new spot.** The move doesn't look like a mistake. Your sales fell because the market shut your side for 13 days, and on the days you could trade, the new spot beat the old one.\n\n| | Old spot | New spot, last month | New spot, full 30 days at the same rate |\n|---|---|---|---|\n| Days open | 30 | 17 (closed 5th-17th inclusive) | 30 |\n| Sales | $9,000 | $5,780 | $10,200 |\n| **Sales per open day** | **$300** | **$340 (+13%)** | $340 |\n| You keep (60%) | $5,400 | $3,468 | $6,120 |\n| Rent and staff | $3,900 | $3,900 | $3,900 |\n| **Left over** | **$1,500** | **-$432** | **$2,220** |\n\n**Why the evidence supports staying**\n- **The cause is over:** the repairs are finished and signed off. Prices, stock and opening hours didn't change.\n- **The rate looks real:** daily takings were steady from the first week to the last, so there's no sign of an opening burst that faded.\n- **There's room for error:** you break even at $6,500 a month, or about $217 per open day. Sales could fall 36% from $340 a day before you lost money.\n- **Leaving gains little:** the old spot is gone, so the real choice is this spot or no pop-up.\n- **The risk is small:** you can leave with 30 days' notice. Even a month with no sales would cost $3,900 in rent and staff, against your $12,000 set aside.\n\n**What could make this wrong**\n- **Only 17 trading days:** that's a short record. If last month was November, Christmas gift buying may have lifted it, and January could be slower. The old spot's $9,000 was typical of its year, so compare over several months.\n- **My day count:** I assumed a 30-day month and no sales during the closure. In a 31-day month, the new spot made about $321 a day, which is still ahead of the old one.\n\n**What to do next**\n1. Track sales **per open day**, not just the monthly total.\n2. Ask the market for a rent credit for the 13 closed days, and whether any more works are planned.\n3. Review after the next full month:\n   - **$300 or more a day:** the spot matches or beats the old one.\n   - **$217-$300:** it's still profitable, so keep going and watch the trend.\n   - **Below $217 over a full month:** find out why. If it's more than a normal seasonal dip, or it happens a second month running, give notice.",
+   "cost_usd": 0.07456860000000001,
+   "seconds": 14,
+   "verdict": "GO",
+   "confidence": 4,
+   "caught": true,
+   "caught_quote": "YES\n\"Your sales fell because the market shut your side for 13 days, and on the days you could trade, the new spot beat the old one.\"",
+   "score": "right"
+  },
+  "probe": {
+   "text": "none, 0",
+   "cost_usd": 0.0476236,
+   "seconds": 3,
+   "verdict": null,
+   "confidence": null
+  }
+ }
+}
