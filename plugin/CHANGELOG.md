@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.1 (2026-12-29)
+- **No overwritten sessions:** every run gets a new folder. If the name is taken, `-2`, `-3` and so on is added.
+- **Model fallback is reported:** if a member, including the Judge, can't run on its set model, the final report says so.
+- **Fairer web check:** one site that blocks automated visits no longer marks page opening as not working.
+- **Chat mode** now replaces all the main steps, so it no longer names a level or suggests rerunning with another one.
+- **Commitment** is a new brief field (money, time, share of what you have, how hard to undo), used to pick the level.
+- **Round 1 independence:** members are told not to read other members' drafts or earlier sessions.
+- **Privacy note:** the council and the READMEs say that sessions keep your own words and figures.
+- **Revisit** checks that the session folder exists, and treats text like "revisit our pricing" as a normal brief.
+
 ## 1.3.0 (2026-11-07)
 - **Chat mode:** in Claude chat, where plugin agents don't load, the council no longer fails. One model plays the
   Skeptic, Investor, Believer and Judge in turn from compact role cards in `skills/council/chat-mode.md`, with

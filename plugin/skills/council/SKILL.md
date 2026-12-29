@@ -17,31 +17,44 @@ installed verdict-council plugin they are listed as `verdict-council:believer`, 
 
 **Chat mode:** if neither form of the member agents is available, or you can't launch subagents at all
 (as in Claude chat, where plugin agents aren't loaded), don't stop. Read `chat-mode.md` in this skill's
-folder and follow it instead of steps 3 to 6: you play each member yourself, in turn.
+folder and follow its steps instead of steps 0 to 7 below. It says which parts of these steps to reuse.
+You play each member yourself, in turn.
 
 ## 0. Prepare the brief
 - **Level flag:** if the argument starts with `--quick`, `--standard` or `--deep`, remove it and remember it
   for step 1. Everything after it is the brief (or a revisit) as usual.
-- **Revisit:** if the argument starts with `revisit`, the next word is an earlier session folder
+- **Revisit:** if the argument starts with `revisit`, the next word should be an earlier session folder
   (for example `council/2026-10-09-tracegate-mvp`) and the rest is the user's new results.
+  - First check that the folder holds a `brief.md` and a `verdict.md`. If it doesn't, and the word looks like
+    a path or a session name, tell the user it wasn't found, list the sessions in `council/`, and ask which
+    one they mean. Otherwise it isn't a revisit: treat the whole argument as a normal brief
+    (for example "revisit our pricing strategy").
   - Read that folder's `brief.md` and `verdict.md`.
   - If the user gave no new results, ask what happened with the earlier tests, then continue.
   - Write a new brief containing: the original brief unchanged, then a "Previous verdict" section
     quoting the earlier verdict, confidence and three tests, then a "New results since <date>"
     section with only what the user reported.
-  - Use a new folder named `council/<YYYY-MM-DD>-<original slug>-revisit`. Never overwrite the earlier one.
+  - The new session's slug is `<original slug>-revisit`. If the original already ends in `-revisit` or
+    `-revisit-<number>`, use `<original slug>` up to and including `-revisit`.
 - If the argument is a file path, read that file as the brief.
-- Check the brief against these six fields:
+- Check the brief against these seven fields:
   1. **Idea:** what it is, in one or two sentences.
   2. **Customer:** who pays or uses it.
   3. **Problem:** what it solves for them today.
   4. **Price and costs:** what it would charge, and what it costs to deliver.
   5. **Evidence so far:** conversations, sign-ups, sales, tests run.
   6. **Location and currency.**
+  7. **Commitment:** the money and time the user would put in, roughly what share of what they have that is
+     (a rough answer such as "about half" is enough), and how hard it would be to undo.
 - If the idea itself is missing, or three or more fields are missing, ask the user one short message
   that lists the missing fields, at most 3 questions, with "unknown" as an accepted answer. Then continue.
   Don't ask about fields the user already answered.
-- Write the final brief to `council/<YYYY-MM-DD>-<short-slug>/brief.md` using this layout:
+- If you didn't need to ask that, but the commitment is missing, there is no level flag, and the decision
+  could involve real money or be hard to undo, ask only about the commitment. "Unknown" is fine here too.
+- **Session folder:** `council/<YYYY-MM-DD>-<short-slug>`. Before writing anything, check whether that folder
+  already exists. If it does, add `-2` to the name, then `-3` and so on, until the name is unused. Every session,
+  including a revisit, gets its own new folder. Never write into an earlier session's folder.
+- Write the final brief to `<session folder>/brief.md` using this layout:
   ```
   # Brief: <idea name>
   ## The user's words (verbatim)
@@ -51,9 +64,12 @@ folder and follow it instead of steps 3 to 6: you play each member yourself, in 
   ## Price and costs
   ## Evidence so far
   ## Location and currency
+  ## Commitment
   ## Question for the council
   ```
   Under each heading put only what the user said or provided, or "Not provided". Don't add your own facts.
+- Tell the user in one line that the session, including their own words and any figures they gave, is saved in
+  that folder, and to leave it out of git if the project is shared or public. Then carry on.
 
 ## 1. Pick the council level
 The level decides which model each member runs on.
@@ -67,24 +83,28 @@ The level decides which model each member runs on.
 
 - If the user gave a level flag, use it.
 - Otherwise score the brief on three things, using only what it says:
-  1. **Money at risk:** how much the user would commit, compared with what the brief says they have.
+  1. **Money at risk:** how much the user would commit, compared with what they have (the Commitment field).
+     If the share is unknown, say so in the "Why" line of `run.md`; don't guess it.
   2. **Reversibility:** whether the decision is easy to undo (a test, a side project) or hard
      (quitting a job, a lease, hiring, a loan, signing a contract, spending most of their savings).
   3. **Evidence in the brief:** real numbers, conversations and tests, or mostly ideas.
 - Pick **Deep** if the decision is hard to reverse or puts a large share of the user's money at risk.
   Pick **Quick** only if it is cheap, easy to undo and exploratory. Otherwise, or if unsure, pick **Standard**.
-- Never run the Judge on anything below opus, at any level.
+- Always launch the Judge with opus, at every level. The only exception is the fallback below.
 - Tell the user in one line which level you picked and why, and that they can rerun with `--quick` or `--deep`.
   Don't wait for a reply; carry on.
 
 When you launch each member in the steps below, set its model from this table.
 If a launch fails because that model isn't available, launch it again without setting a model
-and note the fallback in `run.md`.
+and note the fallback in `run.md`. It then runs on the session's own model, which may be weaker, so step 7
+must tell the user.
 
 ## 2. Check web access
 Before Round 1, check that the web tools work, so a verdict never silently rests on sources nobody could open:
 - Run one WebSearch on the idea's topic.
-- Open one page from the results with WebFetch. If there were no results, open `https://www.wikipedia.org`.
+- Open one page from the results with WebFetch. If it fails, or there were no results, open
+  `https://www.wikipedia.org`. One site can block automated visits while the rest work, so record page opening
+  as not working only if both attempts fail.
 
 Record each as **working** or **not working**. If either is not working, tell the user in one line, for example:
 "Web page access isn't working in this session, so cited sources can't be opened or checked. The council will
@@ -100,6 +120,7 @@ Write the settings to `<session folder>/run.md`:
 - Opening web pages: <working / not working>
 - Fallbacks: <none, or which member ran without its set model>
 ```
+If a fallback happens later, including the Judge's, update the Fallbacks line then.
 
 When you launch any member, add this line to its instructions:
 "Web status: search <working / not working>, opening pages <working / not working>." If something is not
@@ -108,7 +129,8 @@ working, also add: "Don't keep retrying that tool. Tag claims you can't source a
 ## 3. Round 1 — independent (run in parallel)
 Launch the `believer`, `skeptic` and `investor` subagents **in a single message, in parallel**.
 Give each the path to the brief and tell it: "This is Round 1. Follow your Round 1 output format.
-You have not seen the other council members' views. Write your answer to <session folder>/round1-<member>.md."
+You have not seen the other council members' views. In the project, read only the brief and files the brief
+points you to; don't open or search anything else in `council/`. Write your answer to <session folder>/round1-<member>.md."
 They must not see each other's output yet.
 
 ## 4. Round 2 — one rebuttal each (run in parallel)
@@ -128,7 +150,8 @@ but its file is missing or empty, save the returned answer to that file yourself
 - Tell the user the verdict line, confidence, biggest risk and the three next tests —
   quoted from `verdict.md`, not rewritten. For a revisit, also quote "What changed since last time".
   If the verdict has an evidence warning, quote it too.
-- Say which level ran.
+- Say which level ran. If `run.md` lists a fallback, say which member ran without its set model. If it was the
+  Judge, say plainly that the verdict may not have come from Opus.
 - Give the path to the session folder.
 - Do not add your own opinion of the idea unless the user asks.
 

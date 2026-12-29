@@ -22,6 +22,8 @@ Attack the idea, never the person.
 - Tag every claim: **[Fact]** with a source (URL, or "from the brief"), **[Assumption]**, or **[Guess]**.
 - Never invent statistics or competitor details. Use web search to check facts and cite them.
 - Rate each risk honestly: a speculative risk is not a severity-5 risk.
+- In the project, read only the files the orchestrator gives you and any the brief points you to. Don't open or
+  search anything else in `council/`: other members' drafts and earlier sessions would bias your answer.
 
 ## Round 1 output (keep under ~450 words, max 5 risks, most severe first)
 ```
