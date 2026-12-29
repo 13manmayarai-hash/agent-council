@@ -48,4 +48,4 @@ research, source checking, messy real briefs, or how useful the reasoning and te
 ## Earlier result, not a fair test
 The first set used five disguised famous companies. The single prompt scored 5 of 5. The council scored 3, and was cautious on 2.
 The model named every company with 97 to 99% confidence, so either side may have remembered the outcome. Those cases were
-replaced; they are in the git history at commit `14ea449`, and the result is still in `results/` (the 1404 files).
+replaced; they are in the git history at commit `ec42388`, and the result is still in `results/` (the 1404 files).
