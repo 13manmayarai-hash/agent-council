@@ -31,8 +31,10 @@ You can also put a longer brief in a file and pass its path:
 Add `--quick` or `--deep` first to choose the council level yourself, for example
 `/verdict-council:council --deep Should I quit my job to run QuickCart full time?`
 
-The council checks your brief for six things: the idea, the customer, the problem, price and costs, evidence so far, and location and currency.
-If three or more are missing, it asks you up to three short questions first. "Unknown" is an accepted answer.
+The council checks your brief for seven things: the idea, the customer, the problem, price and costs, evidence so far, location and currency,
+and what you'd commit (money, time, and how hard it is to undo).
+If three or more are missing, it asks you up to three short questions first. If only the commitment is missing
+and it matters for choosing the level, it asks about that alone. "Unknown" is an accepted answer.
 
 After you run the tests a verdict recommends, bring the results back:
 
@@ -98,7 +100,8 @@ how hard the decision is to undo, and how much real evidence the brief has, then
 | Investor | Sonnet | Opus | Opus |
 | Judge | Opus | Opus | Opus |
 
-The Judge always runs on Opus. To choose the level yourself, put a flag first:
+The Judge is set to Opus at every level. If a model isn't available in your session, that member runs on your
+session's model instead, and the council tells you. To choose the level yourself, put a flag first:
 `--quick` for a cheap first look, `--deep` for a big or hard-to-undo decision.
 
 ## What it reads, sends and writes
@@ -107,6 +110,9 @@ The Judge always runs on Opus. To choose the level yourself, put a flag first:
   The Judge opens only the pages the members cited. Your brief's topic is sent to the web search tool as search queries.
 - **Files:** each session is saved in your project under `council/<date>-<topic>/`. A session holds
   `brief.md`, `run.md` (level, models and web status), six argument files and `verdict.md`. The members write only to that folder.
+  Every run gets its own new folder.
+- **Privacy:** `brief.md` keeps your own words, including any figures such as savings or prices, and the other files
+  quote them. In a shared or public repo, add `council/` to `.gitignore` unless you want them published.
 - **Nothing else:** no servers, scripts, hooks, telemetry or third-party services beyond Claude's own web search and fetch tools.
 
 ## Getting better results

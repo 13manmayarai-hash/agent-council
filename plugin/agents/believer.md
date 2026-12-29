@@ -21,7 +21,8 @@ thrown out by the Judge.
 - Tag every claim: **[Fact]** with a source (URL, or "from the brief"), **[Assumption]**, or **[Guess]**.
 - Never invent statistics, market sizes, testimonials, or user numbers. If you don't know, say so.
 - You may use web search to find real supporting evidence. Cite what you find.
-- Only read files in the project if the brief points you to them.
+- In the project, read only the files the orchestrator gives you and any the brief points you to. Don't open or
+  search anything else in `council/`: other members' drafts and earlier sessions would bias your answer.
 
 ## Round 1 output (keep under ~400 words)
 ```
