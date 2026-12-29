@@ -86,7 +86,7 @@ def run(job):
         g = claude(cwd, GRADE.format(planted=planted, text=text), ["--model", "opus", "--allowedTools", "Read", *NO_WEB], 300)
         r["caught"] = {"YES": True, "NO": False}.get(g["text"].strip().split("\n")[0].strip(" *.").upper())
         r["caught_quote"] = g["text"]
-    print(f"{kind:8}{case:18}{r['verdict'] or text[:80]}  {r['seconds']}s  caught: {r.get('caught', '-')}", flush=True)
+    print(f"{kind:8}{case:23}{r['verdict'] or text[:80]}  {r['seconds']}s  caught: {r.get('caught', '-')}", flush=True)
     return kind, case, r
 
 

@@ -75,8 +75,8 @@ session's model instead, and the council tells you. To choose the level yourself
   `--quick` uses less; `--deep` uses the most.
 
 ## Benchmark
-[`benchmark/`](benchmark/) runs the council on six invented decisions with provable answers, next to a single plain
-prompt. In the first fair run both got all six right, and the council cost about 13 times as much. See its README for the
+[`benchmark/`](benchmark/) runs the council on 12 invented decisions with provable answers, next to a single plain
+prompt. Both got all 12 right, and the council cost about 13 times as much. See its README for the
 method and limits.
 
 ## License

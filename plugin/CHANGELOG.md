@@ -6,8 +6,8 @@
 - **Easier revisits:** `revisit <folder>` reads results filled in there, so you don't have to retype them.
 - **Safer session folders:** where shell commands are available, the folder is claimed in one step, so two sessions
   started together can't share it.
-- **Benchmark** (in the repository, not the plugin): six invented decisions with provable answers, run against a
-  single plain prompt. Both got all six right, so it doesn't show the council giving better verdicts; see
+- **Benchmark** (in the repository, not the plugin): 12 invented decisions with provable answers, run against a
+  single plain prompt. Both got all 12 right, so it doesn't show the council giving better verdicts; see
   `benchmark/README.md`.
 
 ## 1.3.1 (2026-12-29)
